@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chai Coffee Cafe — Har Ghoont, Sukoon</title>
+<meta name="description" content="Chai Coffee Cafe — kadak chai, fresh coffee aur bakery. Cup size khud chunein, live qeemat dekhein, WhatsApp par order karein. Sample website.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brown:#4b2e1f;--dark:#2b1a10;--cream:#faf3e7;--latte:#e8d5bd;--caramel:#c07a2c;--leaf:#5b7a4a}
+html{scroll-behavior:smooth}
+body{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.sample{background:var(--brown);color:var(--cream);text-align:center;font-size:.82rem;padding:.45rem 1rem;letter-spacing:.05em}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.85rem 5vw;background:rgba(250,243,231,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--latte)}
+.logo{font-size:1.4rem;font-weight:700;color:var(--brown)}.logo span{color:var(--caramel);font-style:italic}
+nav{display:flex;gap:1.4rem;font-size:.98rem}
+nav a:hover{color:var(--caramel)}
+.head-btn{background:var(--brown);color:var(--cream);padding:.6rem 1.25rem;border-radius:999px;font-weight:700;transition:transform .2s}
+.head-btn:hover{transform:translateY(-2px)}
+/* HERO — split editorial */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:82vh}
+.hero-copy{padding:4.5rem 5vw;display:flex;flex-direction:column;justify-content:center;background:
+ radial-gradient(560px 380px at 12% 18%,rgba(192,122,44,.20),transparent 62%),var(--cream)}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--caramel);font-weight:700}
+.hero h1{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.04;color:var(--brown);margin:.7rem 0 1rem}
+.hero h1 em{color:var(--caramel)}
+.hero p{font-size:1.12rem;line-height:1.75;color:#5d4230;max-width:30rem}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{display:inline-block;padding:.95rem 1.8rem;border-radius:999px;font-weight:700;font-family:inherit;font-size:1rem;cursor:pointer;border:2px solid var(--brown);transition:transform .2s,background .2s,color .2s}
+.btn-solid{background:var(--brown);color:var(--cream)}
+.btn-line{background:transparent;color:var(--brown)}
+.btn:hover{transform:translateY(-3px)}
+.hero-meta{display:flex;gap:1.6rem;margin-top:2.4rem;flex-wrap:wrap;color:#7a5a40;font-size:.95rem}
+.hero-art{position:relative;background:linear-gradient(165deg,#5d3a24,#2b1a10 72%);display:grid;place-items:center;overflow:hidden;padding:3rem 1rem}
+.hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 420px at 50% 42%,rgba(232,213,189,.28),transparent 65%)}
+.beans{position:absolute;inset:0;pointer-events:none}
+.bean{position:absolute;font-size:1.5rem;opacity:.5;animation:drift 7s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(28deg)}}
+.cup-stage{position:relative;text-align:center;z-index:2}
+.cup-svg{width:min(320px,72vw);filter:drop-shadow(0 30px 34px rgba(0,0,0,.5));animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.steam path{stroke:#f3e3cb;stroke-width:5;fill:none;stroke-linecap:round;opacity:0;animation:steamUp 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steamUp{0%{opacity:0;transform:translateY(8px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
+.cup-label{margin-top:1rem;color:var(--latte);font-style:italic;font-size:1.05rem}
+.cup-price{margin-top:.4rem;display:inline-block;background:var(--caramel);color:#fff;font-weight:700;padding:.45rem 1.2rem;border-radius:999px}
+/* ticker */
+.ticker{background:var(--caramel);color:#fff;overflow:hidden;padding:.6rem 0}
+.ticker-track{display:flex;gap:2.6rem;white-space:nowrap;width:max-content;animation:scrollX 26s linear infinite;font-style:italic}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+section{padding:4.2rem 5vw}
+.sec-head{max-width:42rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);color:var(--brown);margin:.45rem 0 .55rem}
+.sec-head p{color:#6b4c35;line-height:1.7;font-size:1.04rem}
+/* MENU TABS */
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.tab{padding:.75rem 1.5rem;border-radius:999px;border:2px solid var(--brown);background:transparent;color:var(--brown);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;min-height:50px}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{background:var(--brown);color:var(--cream);box-shadow:0 10px 22px rgba(75,46,31,.3)}
+.menu-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem}
+.dish{background:#fff;border:1.5px solid var(--latte);border-radius:20px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;transition:transform .25s,box-shadow .25s}
+.dish:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(75,46,31,.16)}
+.dish .ic{font-size:2.4rem;background:var(--cream);border-radius:16px;padding:.55rem;line-height:1}
+.dish h3{color:var(--brown);font-size:1.16rem}
+.dish p{color:#7a5a40;font-size:.92rem;line-height:1.55;margin:.3rem 0 .6rem}
+.dish .pr{font-weight:700;color:var(--caramel);font-size:1.12rem}
+.dish button{margin-left:auto;flex:none;width:48px;height:48px;border-radius:50%;border:none;background:var(--caramel);color:#fff;font-size:1.5rem;font-weight:700;cursor:pointer;transition:transform .2s}
+.dish button:hover{transform:scale(1.12) rotate(90deg)}
+/* CUP CONFIGURATOR */
+.config{display:grid;grid-template-columns:400px 1fr;gap:2.2rem;align-items:start;background:linear-gradient(150deg,#fff,#f6ead6);border:1.5px solid var(--latte);border-radius:28px;padding:2.2rem}
+.mini-cup{text-align:center}
+.mini-cup svg{width:min(250px,64vw)}
+.cup-name{font-size:1.3rem;color:var(--brown);font-weight:700;margin-top:.6rem}
+.cup-total{font-size:2rem;color:var(--caramel);font-weight:700}
+.opt-group{margin-bottom:1.5rem}
+.opt-group h3{color:var(--brown);margin-bottom:.7rem;font-size:1.1rem}
+.pills{display:flex;gap:.55rem;flex-wrap:wrap}
+.pill{padding:.65rem 1.15rem;border-radius:999px;border:2px solid var(--latte);background:#fff;font-family:inherit;font-size:.97rem;cursor:pointer;transition:all .18s;min-height:48px;color:var(--dark)}
+.pill:hover{transform:translateY(-2px);border-color:var(--caramel)}
+.pill.on{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.add-cup{background:var(--caramel);color:#fff;border:none;padding:1rem 2rem;border-radius:999px;font-family:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .2s;box-shadow:0 12px 26px rgba(192,122,44,.4)}
+.add-cup:hover{transform:translateY(-3px)}
+/* ORDER */
+.order-wrap{display:grid;grid-template-columns:1fr 390px;gap:2rem;align-items:start}
+form.card{background:#fff;border:1.5px solid var(--latte);border-radius:24px;padding:1.8rem}
+form.card label{display:block;font-weight:700;color:var(--brown);margin:1rem 0 .35rem}
+form.card input,form.card select,form.card textarea{width:100%;padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--latte);background:var(--cream);font-family:inherit;font-size:1rem;color:var(--dark)}
+form.card input:focus,form.card select:focus,form.card textarea:focus{outline:2px solid var(--caramel)}
+.slip{background:var(--dark);color:var(--cream);border-radius:24px;padding:1.7rem;position:sticky;top:92px;box-shadow:0 24px 46px rgba(43,26,16,.4)}
+.slip h3{text-align:center;color:var(--latte);border-bottom:1.5px dashed rgba(232,213,189,.5);padding-bottom:.8rem;margin-bottom:1rem;font-size:1.25rem}
+.slip .row{display:flex;justify-content:space-between;gap:.8rem;padding:.42rem 0;font-size:.97rem;align-items:center}
+.slip .empty{color:#c9a87f;font-style:italic;text-align:center;padding:.6rem 0}
+.rm{background:transparent;border:1.5px solid rgba(232,213,189,.5);color:var(--latte);width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none}
+.slip .total{border-top:1.5px dashed rgba(232,213,189,.5);margin-top:.8rem;padding-top:.9rem;font-size:1.35rem;font-weight:700;color:#f0c98a}
+.slip .pay{font-size:.86rem;color:#c9a87f;margin-top:.8rem;line-height:1.6}
+.wa-btn{width:100%;margin-top:1.1rem;background:#1faa55;color:#fff;border:none;padding:1rem;border-radius:14px;font-family:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .2s}
+.wa-btn:hover{transform:scale(1.02)}
+footer{padding:2.2rem 5vw;background:var(--brown);color:var(--latte);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:920px){
+nav{display:none}
+.hero{grid-template-columns:1fr;min-height:0}
+.hero-copy{padding:3rem 5vw 2.4rem}
+.config,.order-wrap{grid-template-columns:1fr}
+.slip{position:static}
+section{padding:3rem 5vw}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">SAMPLE WEBSITE — Menu aur qeematein sample hain, asal qeematein cafe se confirm karein.</div>
+<header>
+  <a class="logo" href="#">Chai Coffee <span>Cafe</span> ☕</a>
+  <nav><a href="#menu">Menu</a><a href="#cup">Apna Cup</a><a href="#order">Order</a></nav>
+  <a class="head-btn" href="#order">Order Karein</a>
+</header>
+
+<div class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Chai • Coffee • Bakery</div>
+    <h1>Har Ghoont,<br><em>Sukoon.</em></h1>
+    <p>Kadak doodh patti ho ya fresh espresso — yahan har cup aapke mizaj ke hisab se banta hai. Size, cheeni aur doodh khud chunein, qeemat live dekhein.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#cup">☕ Apna Cup Banao</a>
+      <a class="btn btn-line" href="#menu">Menu Dekhein</a>
+    </div>
+    <div class="hero-meta"><span>🫖 Taaza Patti Roz</span><span>🥐 Garam Bakery</span><span>🛵 Home Delivery</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="beans" id="beans"></div>
+    <div class="cup-stage">
+      <svg class="cup-svg" viewBox="0 0 320 300" role="img" aria-label="Bhaap uthta chai ka cup">
+        <g class="steam">
+          <path d="M120 78 q-12 -22 0 -42 q12 -20 0 -38"/>
+          <path d="M162 82 q-12 -22 0 -42 q12 -20 0 -38"/>
+          <path d="M204 78 q-12 -22 0 -42 q12 -20 0 -38"/>
+        </g>
+        <ellipse cx="162" cy="272" rx="118" ry="17" fill="#1d1008"/>
+        <ellipse cx="162" cy="264" rx="108" ry="15" fill="#e8d5bd"/>
+        <path d="M58 118 h208 l-16 118 a22 22 0 0 1 -22 19 H96 a22 22 0 0 1 -22 -19 Z" fill="#faf3e7"/>
+        <path d="M266 138 q52 6 44 44 q-7 34 -52 32" fill="none" stroke="#faf3e7" stroke-width="17"/>
+        <ellipse cx="162" cy="118" rx="104" ry="17" fill="#8a4f22"/>
+        <ellipse cx="162" cy="116" rx="88" ry="13" fill="#a8642e"/>
+        <path d="M118 114 q22 -10 44 0 q22 10 44 0" stroke="#e8c491" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M92 196 q70 26 140 0" stroke="#c07a2c" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="162" cy="182" r="9" fill="#c07a2c"/>
+      </svg>
+      <div class="cup-label">Aaj ki khaas — Kadak Doodh Patti</div>
+      <div class="cup-price" id="heroPrice">Rs 150 se shuru</div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<section id="menu">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Menu</div>
+    <h2>Kya Piyenge Aaj?</h2>
+    <p>Tab chunein, pasandida cheez par <b>+</b> dabayein — woh aapki order slip mein shamil ho jayegi. Qeematein sample hain.</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu-list" id="menuList"></div>
+</section>
+
+<section id="cup" style="background:#f3e7d3">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Cup Configurator</div>
+    <h2>Apna Cup Khud Banao</h2>
+    <p>Drink, size, cheeni aur extras — har cheez aapki marzi. Cup ka size aur qeemat saath saath badlegi.</p>
+  </div>
+  <div class="config reveal">
+    <div class="mini-cup">
+      <svg viewBox="0 0 260 260" role="img" aria-label="Aapka cup">
+        <g id="miniCupG">
+          <path id="miniCupBody" d="M55 78 h150 l-12 128 a18 18 0 0 1 -18 16 H85 a18 18 0 0 1 -18 -16 Z" fill="#fff" stroke="#c07a2c" stroke-width="4"/>
+          <ellipse id="miniDrink" cx="130" cy="78" rx="75" ry="13" fill="#a8642e"/>
+          <rect x="55" y="128" width="150" height="34" fill="#4b2e1f" opacity=".92"/>
+          <text x="130" y="151" text-anchor="middle" fill="#faf3e7" font-size="16" font-style="italic">Chai Coffee Cafe</text>
+        </g>
+      </svg>
+      <div class="cup-name" id="cupName">Kadak Doodh Patti</div>
+      <div class="cup-total" id="cupTotal">Rs 0</div>
+    </div>
+    <div>
+      <div class="opt-group"><h3>1️⃣ Drink Chunein</h3><div class="pills" id="drinkPills"></div></div>
+      <div class="opt-group"><h3>2️⃣ Cup Size</h3><div class="pills" id="sizePills"></div></div>
+      <div class="opt-group"><h3>3️⃣ Cheeni</h3><div class="pills" id="sugarPills"></div></div>
+      <div class="opt-group"><h3>4️⃣ Extras (marzi se)</h3><div class="pills" id="extraPills"></div></div>
+      <button class="add-cup" id="addCupBtn">+ Yeh Cup Slip Mein Dalein</button>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Order</div>
+    <h2>Order Bhejein</h2>
+    <p>Slip check karein, tafseel likhein aur WhatsApp par bhej dein — chai garam garam pohanch jayegi.</p>
+  </div>
+  <div class="order-wrap">
+    <form class="card reveal" id="orderForm">
+      <label for="fName">Aapka Naam *</label>
+      <input id="fName" required placeholder="Misal: Fatima Noor" autocomplete="name">
+      <label for="fPhone">Mobile Number *</label>
+      <input id="fPhone" required placeholder="03xx xxxxxxx" inputmode="tel" autocomplete="tel">
+      <label for="fType">Order Type</label>
+      <select id="fType"><option>Home Delivery</option><option>Cafe Mein Baith Kar</option><option>Takeaway / Parcel</option></select>
+      <label for="fAddr">Pata (delivery ke liye)</label>
+      <textarea id="fAddr" rows="2" placeholder="Ghar / gali / mohalla / sheher"></textarea>
+      <label for="fPay">Payment Tareeqa</label>
+      <select id="fPay"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option></select>
+    </form>
+    <div class="slip reveal">
+      <h3>🧾 Order Slip</h3>
+      <div id="slipRows"></div>
+      <div class="row total"><span>Total</span><span id="slipTotal">Rs 0</span></div>
+      <p class="pay">💵 Cash &nbsp;•&nbsp; 📱 JazzCash &nbsp;•&nbsp; 📱 Easypaisa<br>Delivery charges area ke hisab se confirm honge. Sample qeematein.</p>
+      <button class="wa-btn" id="waBtn">💬 WhatsApp Par Order Bhejein</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>☕ <b id="footName">Chai Coffee Cafe</b> — Sample website</span>
+  <span>Order: <a href="https://wa.me/923058545286" target="_blank" rel="noopener">0305 8545286</a></span>
+</footer>
+
+<script>
+/* ================= CLIENT SETTINGS / CONFIG =================
+   Sirf yahan se badlein: business naam, WhatsApp number,
+   menu, drinks, sizes, extras aur qeematein.                 */
+const CONFIG = {
+  businessName: "Chai Coffee Cafe",
+  whatsapp: "923058545286",
+  menu: {
+    "Chai": [
+      { name:"Kadak Doodh Patti", desc:"Ghari doodh patti, adrak ki halki si chubhan ke saath.", price:150, icon:"🫖" },
+      { name:"Elaichi Chai",       desc:"Elaichi ki khushboo wali naram, meethi chai.", price:180, icon:"🍵" },
+      { name:"Kashmiri Chai",      desc:"Gulabi rang, pista badam ki katran — shahi zaiqa.", price:300, icon:"🌸" },
+      { name:"Sulaimani Chai",     desc:"Bina doodh, lemon aur pudina — halki aur taaza.", price:120, icon:"🍋" }
+    ],
+    "Coffee": [
+      { name:"Espresso",      desc:"Double shot, garha aur kadak — neend bhagane ke liye.", price:250, icon:"☕" },
+      { name:"Cappuccino",    desc:"Jhaagdaar doodh aur cocoa dust ke saath classic cup.", price:350, icon:"🥛" },
+      { name:"Cafe Latte",    desc:"Naram doodh, halki coffee — sukoon wala cup.", price:380, icon:"🤎" },
+      { name:"Cold Coffee",   desc:"Barf, ice cream aur chocolate syrup — thanda dhamaka.", price:420, icon:"🧊" }
+    ],
+    "Bakery": [
+      { name:"Butter Croissant", desc:"Parat dar parat, makhan se bhara garam croissant.", price:220, icon:"🥐" },
+      { name:"Chocolate Cake Slice", desc:"Ghana chocolate cake, chai ke saath behtareen jodi.", price:300, icon:"🍰" },
+      { name:"Chicken Patties",  desc:"Khasta parat, masaledar chicken bharai.", price:150, icon:"🥟" },
+      { name:"Blueberry Muffin", desc:"Naram muffin, andar taaza blueberry ka zaiqa.", price:260, icon:"🧁" }
+    ]
+  },
+  drinks: [
+    { id:"patti", name:"Kadak Doodh Patti", price:150, color:"#a8642e" },
+    { id:"elaichi", name:"Elaichi Chai", price:180, color:"#b5763a" },
+    { id:"kashmiri", name:"Kashmiri Chai", price:300, color:"#e59bb4" },
+    { id:"latte", name:"Cafe Latte", price:380, color:"#c8a075" },
+    { id:"cappuccino", name:"Cappuccino", price:350, color:"#8a5a34" },
+    { id:"cold", name:"Cold Coffee", price:420, color:"#6b4226" }
+  ],
+  sizes: [
+    { id:"s", name:"Small", extra:0, scale:.82 },
+    { id:"m", name:"Medium", extra:80, scale:1 },
+    { id:"l", name:"Large", extra:150, scale:1.18 }
+  ],
+  sugars: ["Bina Cheeni","Kam Cheeni","Normal","Zyada Meethi"],
+  extras: [
+    { id:"shot", name:"Extra Shot", price:100 },
+    { id:"cream", name:"Whipped Cream", price:80 },
+    { id:"honey", name:"Shehad (Honey)", price:70 },
+    { id:"biscuit", name:"Saath Biscuits", price:60 }
+  ]
+};
+/* =================== CONFIG KHATAM =================== */
+
+const rs = n => "Rs " + n.toLocaleString("en-PK");
+const cart = [];
+const cup = { drink: CONFIG.drinks[0], size: CONFIG.sizes[0], sugar: CONFIG.sugars[2], extras: new Set() };
+
+document.getElementById("footName").textContent = CONFIG.businessName;
+document.getElementById("heroPrice").textContent = rs(Math.min(...CONFIG.drinks.map(d=>d.price))) + " se shuru";
+
+/* floating beans */
+document.getElementById("beans").innerHTML =
+  Array.from({length:14},(_,i)=>`<span class="bean" style="left:${(i*71)%92}%;top:${(i*37)%88}%;animation-delay:${(i%5)*.7}s">${i%3?"🫘":"☕"}</span>`).join("");
+
+/* ticker */
+const words = ["Kadak Doodh Patti","Fresh Espresso","Kashmiri Chai","Garam Croissant","Cold Coffee","Elaichi Chai"];
+document.getElementById("tickerTrack").innerHTML =
+  [...words,...words].map(w=>`<span>☕ ${w}</span>`).join("");
+
+/* menu tabs */
+const tabsEl = document.getElementById("tabs"), listEl = document.getElementById("menuList");
+let activeTab = Object.keys(CONFIG.menu)[0];
+function renderTabs(){
+  tabsEl.innerHTML = Object.keys(CONFIG.menu).map(t =>
+    `<button class="tab ${t===activeTab?'on':''}" data-t="${t}">${t}</button>`).join("");
+  tabsEl.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{ activeTab=b.dataset.t; renderTabs(); renderMenu(); }));
+}
+function renderMenu(){
+  listEl.innerHTML = CONFIG.menu[activeTab].map((m,i)=>`
+    <article class="dish">
+      <span class="ic">${m.icon}</span>
+      <div><h3>${m.name}</h3><p>${m.desc}</p><span class="pr">${rs(m.price)}</span></div>
+      <button data-i="${i}" aria-label="${m.name} slip mein dalein">+</button>
+    </article>`).join("");
+  listEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const m = CONFIG.menu[activeTab][+b.dataset.i];
+    cart.push({ label: m.name, price: m.price }); renderSlip();
+    b.textContent = "✓"; setTimeout(()=>b.textContent="+", 900);
+  }));
+}
+
+/* cup configurator */
+function pills(elId, items, isOn, onPick, label){
+  const el = document.getElementById(elId);
+  el.innerHTML = items.map((it,i)=>`<button type="button" class="pill ${isOn(it)?'on':''}" data-i="${i}">${label(it)}</button>`).join("");
+  el.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>onPick(items[+b.dataset.i])));
+}
+function cupTotal(){
+  return cup.drink.price + cup.size.extra +
+    CONFIG.extras.filter(e=>cup.extras.has(e.id)).reduce((s,e)=>s+e.price,0);
+}
+function renderCup(){
+  pills("drinkPills", CONFIG.drinks, d=>d.id===cup.drink.id,
+    d=>{ cup.drink=d; renderCup(); }, d=>`${d.name} • ${rs(d.price)}`);
+  pills("sizePills", CONFIG.sizes, s=>s.id===cup.size.id,
+    s=>{ cup.size=s; renderCup(); }, s=>`${s.name}${s.extra? " +"+rs(s.extra):""}`);
+  pills("sugarPills", CONFIG.sugars, s=>s===cup.sugar,
+    s=>{ cup.sugar=s; renderCup(); }, s=>s);
+  pills("extraPills", CONFIG.extras, e=>cup.extras.has(e.id),
+    e=>{ cup.extras.has(e.id)? cup.extras.delete(e.id) : cup.extras.add(e.id); renderCup(); },
+    e=>`${cup.extras.has(e.id)?"✓ ":""}${e.name} +${rs(e.price)}`);
+  document.getElementById("cupName").textContent = cup.drink.name + " — " + cup.size.name;
+  document.getElementById("cupTotal").textContent = rs(cupTotal());
+  document.getElementById("miniDrink").setAttribute("fill", cup.drink.color);
+  const g = document.getElementById("miniCupG");
+  g.setAttribute("transform", `translate(130 140) scale(${cup.size.scale}) translate(-130 -140)`);
+  g.style.transition = "transform .35s ease";
+}
+document.getElementById("addCupBtn").addEventListener("click",()=>{
+  const extras = CONFIG.extras.filter(e=>cup.extras.has(e.id)).map(e=>e.name).join(", ");
+  cart.push({ label: `${cup.drink.name} (${cup.size.name}, ${cup.sugar}${extras? "; "+extras:""})`, price: cupTotal() });
+  renderSlip();
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+});
+
+/* slip */
+function renderSlip(){
+  const el = document.getElementById("slipRows");
+  if(!cart.length){
+    el.innerHTML = `<div class="empty">Slip khaali hai — menu ya cup se kuch shamil karein ☕</div>`;
+  } else {
+    el.innerHTML = cart.map((c,i)=>`
+      <div class="row"><span>${c.label}</span><span style="display:flex;gap:.5rem;align-items:center"><b>${rs(c.price)}</b>
+      <button class="rm" data-i="${i}" aria-label="Hatayein">✕</button></span></div>`).join("");
+    el.querySelectorAll(".rm").forEach(b=>b.addEventListener("click",()=>{ cart.splice(+b.dataset.i,1); renderSlip(); }));
+  }
+  document.getElementById("slipTotal").textContent = rs(cart.reduce((s,c)=>s+c.price,0));
+}
+
+/* reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* WhatsApp */
+document.getElementById("waBtn").addEventListener("click",()=>{
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  if(!cart.length){ alert("Pehle slip mein kuch shamil karein — menu se + dabayein ya apna cup banayein."); return; }
+  if(!name || !phone){ alert("Meherbani karke naam aur mobile number lazmi likhein."); return; }
+  const lines = ["Assalam-o-Alaikum! " + CONFIG.businessName + " se order:", ""];
+  cart.forEach(c=>lines.push("• " + c.label + " — " + rs(c.price)));
+  lines.push("", "💰 Total: " + rs(cart.reduce((s,c)=>s+c.price,0)),
+    "Order Type: " + document.getElementById("fType").value,
+    "Payment: " + document.getElementById("fPay").value,
+    "", "Naam: " + name, "Mobile: " + phone);
+  const addr = document.getElementById("fAddr").value.trim();
+  if(addr) lines.push("Pata: " + addr);
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});
+
+renderTabs(); renderMenu(); renderCup(); renderSlip();
+</script>
+</body>
+</html>
